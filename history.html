@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1728">
+
+    <title>Historical Data - Arakawa Monitoring System</title>
+
+    <script src="auth.js"></script>
+    <link rel="stylesheet" href="css.css">
+    <link rel="stylesheet" href="pages.css">
+
+    <!-- Chart.js untuk grafik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="assets/arakawa-logo.png"
+            alt="Stabilizer Brand Logo"
+            class="brand-logo">
+
+            <small>MONITORING SYSTEM</small>
+        </div>
+
+        <nav>
+            <a href="index.html"><span class="ic">▦</span><span class="full">Overview</span><span class="short">Home</span></a>
+            <a href="#"><span class="ic">ϟ</span><span class="full">Electrical</span><span class="short">Listrik</span></a>
+            <a href="devices.html"><span class="ic">▤</span><span class="full">Devices</span><span class="short">Device</span></a>
+            <a href="alarms.html"><span class="ic">◷</span><span class="full">Alarm & Events</span><span class="short">Alarm</span></a>
+            <a href="history.html" class="active"><span class="ic">⌁</span><span class="full">Historical Data</span><span class="short">Histori</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            STB-ESP32-001<br>
+            SYSTEM VERSION 0.1
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" data-page="Historical">
+        <header class="header">
+            <div><small>POWER CONDITIONING / REMOTE MONITORING</small><h1>Historical Data</h1></div>
+            <div class="connection"><span class="status-dot"></span>SIMULATION LIVE</div>
+        </header>
+        <section class="toolbar">
+            <div style="align-self:flex-end;padding:10px 0">Stabilizer: <strong id="hDevName" style="color:var(--text)"></strong></div>
+            <label>Parameter<select id="hParam"><option value="voltage">Voltage (In/Out)</option><option value="current">Load Current</option><option value="frequency">Frequency</option><option value="temperature">Temperature</option></select></label>
+            <label>Range<select id="hRange"><option value="1">1 Jam</option><option value="24" selected>24 Jam</option><option value="168">7 Hari</option></select></label>
+            <button class="btn" id="exportCsv">⭳ Export CSV</button>
+        </section>
+        <section class="stats-grid" id="hStats"></section>
+        <section class="panel" style="margin-bottom:20px"><h3 id="hTitle">Trend</h3><canvas id="historyChart"></canvas></section>
+        <section class="panel table-wrap"><h3>Data Log</h3>
+            <table><thead><tr><th>Timestamp</th><th>Input V</th><th>Output V</th><th>Current A</th><th>Freq Hz</th><th>Temp °C</th></tr></thead>
+            <tbody id="hTable"></tbody></table></section>
+        <footer>Stabilizer Monitoring System © 2026</footer>
+    </main>
+</div>
+<script src="pages.js"></script>
+</body>
+</html>

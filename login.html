@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Arakawa Monitoring System</title>
+    <link rel="stylesheet" href="css.css">
+    <link rel="stylesheet" href="pages.css">
+    <script src="auth.js"></script>
+    <style>
+        body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+        .login-card{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:32px}
+        .login-card .brand-logo{display:block;width:auto;max-width:100%;height:90px;margin:0 auto 12px;object-fit:contain}
+        .login-card h1{font-size:20px;text-align:center;margin-bottom:4px}
+        .login-card p.sub{color:var(--muted);font-size:12px;text-align:center;margin-bottom:24px;letter-spacing:1px}
+        .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;font-size:12px;color:var(--muted)}
+        .field input{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:11px 12px;font-size:14px}
+        .field input:focus{outline:none;border-color:var(--cyan)}
+        .pw{position:relative}.pw input{width:100%;padding-right:60px}
+        .pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:11px}
+        .opts{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:20px}
+        .login-card .btn{width:100%;padding:12px;font-size:13px;background:var(--cyan);color:#06121f;border:none;font-weight:700}
+        .error{display:none;background:#3b1420;color:var(--red);font-size:12px;padding:10px;border-radius:7px;margin-bottom:16px}
+        .login-card footer{text-align:center;margin-top:20px}
+    </style>
+</head>
+<body>
+    <form class="login-card" id="loginForm" autocomplete="on">
+        <img src="assets/arakawa-logo.png" alt="Arakawa" class="brand-logo">
+        <h1>Stabilizer Monitoring</h1>
+        <p class="sub">SILAKAN MASUK UNTUK MELANJUTKAN</p>
+
+        <div class="error" id="loginError">Username atau password salah.</div>
+
+        <label class="field">Username
+            <input type="text" id="username" autocomplete="username" required autofocus>
+        </label>
+        <label class="field">Password
+            <span class="pw">
+                <input type="password" id="password" autocomplete="current-password" required>
+                <button type="button" id="togglePw">LIHAT</button>
+            </span>
+        </label>
+        <label class="opts"><input type="checkbox" id="remember"> Ingat saya (8 jam)</label>
+
+        <button type="submit" class="btn">MASUK</button>
+        <footer>Stabilizer Monitoring System © 2026</footer>
+    </form>
+
+<script>
+    // Kalau sudah login, langsung ke dasbor
+    if (getSession()) location.replace("index.html");
+
+    const pw = document.getElementById("password");
+    document.getElementById("togglePw").addEventListener("click", e => {
+        const show = pw.type === "password";
+        pw.type = show ? "text" : "password";
+        e.target.textContent = show ? "SEMBUNYI" : "LIHAT";
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const ok = login(document.getElementById("username").value, pw.value,
+                         document.getElementById("remember").checked);
+        if (ok) location.replace("index.html");
+        else { document.getElementById("loginError").style.display = "block"; pw.value = ""; pw.focus(); }
+    });
+</script>
+</body>
+</html>

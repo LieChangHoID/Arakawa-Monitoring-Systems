@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1728">
+
+    <title>Device Management - Arakawa Monitoring System</title>
+
+    <script src="auth.js"></script>
+    <link rel="stylesheet" href="css.css">
+    <link rel="stylesheet" href="pages.css">
+
+    <!-- Chart.js untuk grafik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="assets/arakawa-logo.png"
+            alt="Stabilizer Brand Logo"
+            class="brand-logo">
+
+            <small>MONITORING SYSTEM</small>
+        </div>
+
+        <nav>
+            <a href="index.html"><span class="ic">▦</span><span class="full">Overview</span><span class="short">Home</span></a>
+            <a href="#"><span class="ic">ϟ</span><span class="full">Electrical</span><span class="short">Listrik</span></a>
+            <a href="devices.html" class="active"><span class="ic">▤</span><span class="full">Devices</span><span class="short">Device</span></a>
+            <a href="alarms.html"><span class="ic">◷</span><span class="full">Alarm & Events</span><span class="short">Alarm</span></a>
+            <a href="history.html"><span class="ic">⌁</span><span class="full">Historical Data</span><span class="short">Histori</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            STB-ESP32-001<br>
+            SYSTEM VERSION 0.1
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" data-page="Devices">
+        <header class="header">
+            <div><small>POWER CONDITIONING / REMOTE MONITORING</small><h1>Device Management</h1></div>
+            <div class="connection"><span class="status-dot"></span>SIMULATION LIVE</div>
+        </header>
+        <section class="panel" style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap">
+            <div><small style="color:var(--muted);letter-spacing:2px;font-size:10px">STABILIZER TERPASANG</small>
+            <h2 id="devModel" style="margin-top:6px"></h2><p id="devSub" style="color:var(--muted);font-size:12px;margin-top:4px"></p></div>
+            <div id="devStatus"></div>
+        </section>
+        <section class="stats-grid" id="devLive"></section>
+        <section class="content-grid">
+            <div class="panel device-card"><h3>Spesifikasi Stabilizer</h3><div id="devSpec"></div></div>
+            <div class="panel device-card"><h3>Kondisi Komponen</h3><div id="devHealth"></div></div>
+        </section>
+        <section class="content-grid">
+            <div class="panel device-card"><h3>Modul Monitoring (ESP32)</h3><div id="devConn"></div></div>
+            <div class="panel device-card"><h3>Informasi Instalasi</h3><div id="devInstall"></div></div>
+        </section>
+        <footer>Stabilizer Monitoring System © 2026</footer>
+    </main>
+</div>
+<script src="pages.js"></script>
+</body>
+</html>
